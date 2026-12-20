@@ -339,7 +339,25 @@
                 <h1>從學習行銷<br><strong>迎向職場</strong></h1>
                 <h2>打造畢業前的專業能力與未來競爭力</h2>
                 <p>專為大學生設計的實務行銷課程，結合產業趨勢、專案實作與職涯指導，幫助你找到方向並累積成果。</p>
-                <a class="button" href="https://lucygithubio.github.io/coffee-quiz/">行銷測驗認識自己</a>
+                <a class="button" id="quiz-link" href="https://lucygithubio.github.io/coffee-quiz/">行銷測驗認識自己</a>
+                <script>
+                    document.getElementById('quiz-link').addEventListener('click', function (event) {
+                        const params = {link_text: this.textContent.trim(), link_url: this.href};
+                        if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
+                            event.preventDefault();
+                            let pending = true;
+                            const go = () => {
+                                if (pending) {
+                                    pending = false;
+                                    location.assign(this.href);
+                                }
+                            };
+                            params.event_callback = go;
+                            setTimeout(go, 600);
+                        }
+                        gtag('event', 'quiz_link_click', params);
+                    });
+                </script>
             </div>
             <div class="hero-image" role="img" aria-label="學生進行團隊討論與行銷課程學習"></div>
         </header>
