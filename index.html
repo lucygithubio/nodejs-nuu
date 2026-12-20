@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行銷學習｜迎向職場</title>
+    <meta name="keywords" content="數位行銷,行銷課程,職涯規劃,大學生,國立聯合大學">
+    <meta name="description" content="專為大學生設計的實務行銷課程，結合產業趨勢、專案實作與職涯指導。">
+    <link rel="icon" type="image/png" href="./img/favicon.png">
+    <style>
+        :root {
+            --pink: #ec8fa0;
+            --deep-pink: #bd5c72;
+            --rose: #a84c65;
+            --soft-pink: #fff4f6;
+            --line: #e8b8c1;
+            --ink: #302a2d;
+            --muted: #746e71;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: #f8f8f8;
+            font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+            line-height: 1.75;
+        }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+
+        .topbar {
+            position: absolute;
+            z-index: 10;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 5%;
+            color: var(--white);
+        }
+        .brand {
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        .topbar nav { display: flex; gap: 22px; }
+        .topbar nav a { font-size: 14px; font-weight: 700; }
+        .topbar nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+        .hero {
+            min-height: 520px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            overflow: hidden;
+            background: var(--soft-pink);
+        }
+        .hero-copy {
+            max-width: 620px;
+            padding: 100px 8% 70px 12%;
+        }
+        .eyebrow {
+            color: var(--rose);
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 4px;
+        }
+        .hero h1 {
+            margin: 12px 0 18px;
+            font-size: clamp(42px, 6vw, 76px);
+            line-height: 1.18;
+            letter-spacing: 2px;
+        }
+        .hero h1 strong { color: var(--deep-pink); }
+        .hero h2 {
+            margin: 0 0 12px;
+            color: var(--muted);
+            font-size: clamp(17px, 2.2vw, 25px);
+        }
+        .hero-copy p {
+            max-width: 520px;
+            margin: 0 0 24px;
+            color: var(--muted);
+        }
+        .button {
+            display: inline-block;
+            width: fit-content;
+            padding: 12px 26px;
+            border-radius: 999px;
+            color: var(--white);
+            background: var(--rose);
+            box-shadow: 0 10px 24px rgb(168 76 101 / 18%);
+            font-weight: 900;
+        }
+        .button:hover { background: var(--deep-pink); }
+        .hero-image {
+            height: 520px;
+            background:
+                linear-gradient(90deg, var(--soft-pink) 0, transparent 24%),
+                url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85") center / cover;
+            clip-path: ellipse(82% 72% at 78% 50%);
+        }
+
+        main {
+            width: min(430px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 38px 0;
+        }
+        section, article { margin-bottom: 34px; }
+        h2 {
+            margin: 0 0 12px;
+            color: var(--deep-pink);
+            font-size: 20px;
+        }
+        ul, ol {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        li {
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+        }
+        li:last-child { border-bottom: 3px solid var(--deep-pink); }
+
+        .wide-section {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 78px 0;
+        }
+        .wide-section h2 {
+            margin-bottom: 14px;
+            text-align: center;
+            font-size: clamp(28px, 4vw, 42px);
+        }
+        .section-intro {
+            max-width: 620px;
+            margin: 0 auto 34px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .feature-card {
+            min-height: 220px;
+            padding: 24px 20px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: var(--white);
+            box-shadow: 0 12px 30px rgb(150 90 105 / 8%);
+        }
+        .feature-card b {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--white);
+            background: var(--pink);
+        }
+        .feature-card h3 { margin: 16px 0 8px; font-size: 17px; }
+        .feature-card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+        .courses {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        .courses img {
+            height: 440px;
+            border-radius: 24px;
+            object-fit: cover;
+        }
+        .course-items { display: grid; gap: 12px; }
+        .course-item {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--white);
+        }
+        .course-item span {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--rose);
+            background: var(--soft-pink);
+            font-weight: 900;
+        }
+        .course-item h3 { margin: 0 0 3px; font-size: 16px; }
+        .course-item p { margin: 0; color: var(--muted); font-size: 13px; }
+
+        .teacher-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .teacher-card {
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--white);
+            box-shadow: 0 12px 30px rgb(150 90 105 / 8%);
+        }
+        .teacher-card img { height: 250px; object-fit: cover; }
+        .teacher-card div { padding: 18px; }
+        .teacher-card h3 { margin: 0 0 5px; }
+        .teacher-card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .process-card {
+            min-height: 150px;
+            padding: 22px;
+            border-bottom: 4px solid var(--pink);
+            border-radius: 14px;
+            background: var(--white);
+        }
+        .process-card b { color: var(--pink); font-size: 28px; }
+        .process-card h3 { margin: 6px 0 4px; }
+        .process-card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+        .benefits {
+            color: var(--white);
+            background:
+                linear-gradient(120deg, rgb(168 76 101 / 94%), rgb(236 143 160 / 88%)),
+                url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=85") center / cover;
+        }
+        .benefits h2, .benefits .section-intro { color: var(--white); }
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .benefit {
+            padding: 20px;
+            border: 1px solid rgb(255 255 255 / 45%);
+            border-radius: 14px;
+            background: rgb(255 255 255 / 12%);
+            text-align: center;
+        }
+
+        .apply-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .apply-layout h2 { text-align: left; }
+        details {
+            margin-bottom: 10px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--white);
+        }
+        summary { padding: 14px 18px; cursor: pointer; font-weight: 900; }
+        details p { margin: 0; padding: 0 18px 16px; color: var(--muted); }
+        .apply-box {
+            padding: 36px;
+            border-radius: 22px;
+            background: var(--soft-pink);
+        }
+        .apply-box ul { margin: 0 0 24px; padding-left: 18px; }
+        .apply-box li { display: list-item; border: 0; list-style: disc; }
+
+        footer {
+            padding: 18px;
+            text-align: center;
+            color: var(--white);
+            background: #77666c;
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .topbar nav { display: none; }
+            .hero { grid-template-columns: 1fr; }
+            .hero-copy { min-height: 430px; padding: 100px 8% 50px; }
+            .hero-image { height: 320px; clip-path: none; }
+            .feature-grid, .benefit-grid { grid-template-columns: 1fr 1fr; }
+            .courses, .apply-layout { grid-template-columns: 1fr; }
+            .teacher-grid { grid-template-columns: 1fr 1fr; }
+            .courses img { height: 340px; }
+        }
+
+        @media (max-width: 560px) {
+            main { width: calc(100% - 32px); }
+            .wide-section { width: calc(100% - 32px); }
+            .hero h1 { font-size: 42px; }
+            .feature-grid, .teacher-grid, .process-grid, .benefit-grid { grid-template-columns: 1fr; }
+            .courses img { height: 280px; }
+            .apply-box { padding: 26px 20px; }
+            .topbar { padding-inline: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#top">行銷職涯</a>
+        <nav aria-label="主要導覽">
+            <a href="#features">課程特色</a>
+            <a href="#courses">課程選擇</a>
+            <a href="#teachers">專業師資</a>
+            <a href="#apply">立即報名</a>
+        </nav>
+    </header>
+
+    <main id="top" style="width:100%;max-width:none;margin:0;padding:0">
+        <header class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">FOR YOUR NEXT STEP</span>
+                <h1>從學習行銷<br><strong>迎向職場</strong></h1>
+                <h2>打造畢業前的專業能力與未來競爭力</h2>
+                <p>專為大學生設計的實務行銷課程，結合產業趨勢、專案實作與職涯指導，幫助你找到方向並累積成果。</p>
+                <a class="button" href="#courses">立即查看課程</a>
+            </div>
+            <div class="hero-image" role="img" aria-label="學生進行團隊討論與行銷課程學習"></div>
+        </header>
+
+        <section class="wide-section" id="features">
+            <h2>課程特色</h2>
+            <p class="section-intro">建立實用技能、累積作品成果，為畢業後的職涯做好準備。</p>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <b>01</b>
+                    <h3>實用導向的行銷技能</h3>
+                    <p>學習市場分析、品牌策略、社群經營與數位廣告，透過案例與工具進行實作。</p>
+                </article>
+                <article class="feature-card">
+                    <b>02</b>
+                    <h3>多元課程選擇</h3>
+                    <p>依興趣與目標選擇品牌、社群、數位廣告、內容、資料分析或職涯課程。</p>
+                </article>
+                <article class="feature-card">
+                    <b>03</b>
+                    <h3>專案實作累積作品</h3>
+                    <p>參與模擬企業專案，完成行銷企劃、內容素材與數位作品，建立作品集。</p>
+                </article>
+                <article class="feature-card">
+                    <b>04</b>
+                    <h3>畢業生職涯規劃</h3>
+                    <p>透過職能分析、履歷優化、面試練習與產業介紹，準備第一份工作。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="wide-section" id="courses">
+            <h2>課程選擇</h2>
+            <p class="section-intro">從基礎到進階，找到適合自己的學習路線。</p>
+            <div class="courses">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85" alt="學生正在討論行銷專案">
+                <div class="course-items">
+                    <article class="course-item"><span>01</span><div><h3>數位行銷基礎</h3><p>行銷觀念、消費者洞察、網站流量與數位工具。</p></div></article>
+                    <article class="course-item"><span>02</span><div><h3>品牌與內容行銷</h3><p>品牌定位、文案撰寫、視覺規劃與多平台內容。</p></div></article>
+                    <article class="course-item"><span>03</span><div><h3>社群媒體經營</h3><p>演算法、社群互動、廣告投放與成效分析。</p></div></article>
+                    <article class="course-item"><span>04</span><div><h3>行銷資料分析</h3><p>流量、活動與受眾成效分析，建立資料決策能力。</p></div></article>
+                    <article class="course-item"><span>05</span><div><h3>職涯與作品集規劃</h3><p>履歷撰寫、作品整理與模擬面試，提升求職競爭力。</p></div></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="wide-section" id="teachers">
+            <h2>專業師資陣容</h2>
+            <p class="section-intro">師資涵蓋品牌行銷、數位媒體、廣告、內容創作、資料分析與人資顧問。</p>
+            <div class="teacher-grid">
+                <article class="teacher-card">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=85" alt="品牌行銷講師">
+                    <div><h3>品牌策略講師</h3><p>品牌定位｜消費者洞察｜市場策略</p></div>
+                </article>
+                <article class="teacher-card">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=85" alt="數位行銷講師">
+                    <div><h3>數位行銷講師</h3><p>社群媒體｜廣告投放｜數據分析</p></div>
+                </article>
+                <article class="teacher-card">
+                    <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=700&q=85" alt="職涯規劃講師">
+                    <div><h3>職涯規劃講師</h3><p>履歷優化｜作品集｜模擬面試</p></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="wide-section">
+            <h2>學習流程</h2>
+            <p class="section-intro">完成報名後，循序累積知識、作品與職涯準備。</p>
+            <div class="process-grid">
+                <article class="process-card"><b>1</b><h3>線上報名</h3><p>選擇課程類型並填寫報名資料。</p></article>
+                <article class="process-card"><b>2</b><h3>確認課程</h3><p>了解課程目標、學習內容與上課時程。</p></article>
+                <article class="process-card"><b>3</b><h3>參與實作</h3><p>參加講解、案例討論與實作練習。</p></article>
+                <article class="process-card"><b>4</b><h3>完成專案</h3><p>製作個人或團隊專案作品。</p></article>
+                <article class="process-card"><b>5</b><h3>成果發表</h3><p>接受作品指導並分享成果。</p></article>
+                <article class="process-card"><b>6</b><h3>規劃職涯</h3><p>獲得證明及職涯學習建議。</p></article>
+            </div>
+        </section>
+
+        <section class="benefits">
+            <div class="wide-section">
+                <h2>學員收穫</h2>
+                <p class="section-intro">透過課程建立能力、作品與職涯方向。</p>
+                <div class="benefit-grid">
+                    <div class="benefit">建立完整的行銷基礎知識</div>
+                    <div class="benefit">學會常見行銷工具與平台</div>
+                    <div class="benefit">累積可以展示的實作作品</div>
+                    <div class="benefit">提升團隊合作與簡報能力</div>
+                    <div class="benefit">認識職場需求與產業趨勢</div>
+                    <div class="benefit">增加畢業求職的競爭力</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="wide-section" id="apply">
+            <div class="apply-layout">
+                <div>
+                    <h2>常見問題</h2>
+                    <details open>
+                        <summary>課程需要具備行銷相關背景嗎？</summary>
+                        <p>不需要。課程從基礎概念開始，適合沒有相關經驗的學生；進階課程提供更深入的實作練習。</p>
+                    </details>
+                    <details>
+                        <summary>課程是線上還是實體進行？</summary>
+                        <p>可依課程規劃提供線上、實體或混合式學習；報名前可確認上課方式與地點。</p>
+                    </details>
+                    <details>
+                        <summary>是否會完成作品？</summary>
+                        <p>會。課程包含個人或團隊專案，學生將完成行銷企劃、內容作品或數位專案成果。</p>
+                    </details>
+                    <details>
+                        <summary>課程可以協助找工作嗎？</summary>
+                        <p>課程著重於技能、作品與職涯準備，透過履歷指導、作品集整理與模擬面試協助求職準備。</p>
+                    </details>
+                </div>
+                <aside class="apply-box">
+                    <h2>立即報名，開始你的職涯準備</h2>
+                    <p><strong>課程適合對象</strong></p>
+                    <ul>
+                        <li>想了解行銷產業的大學生</li>
+                        <li>準備畢業並規劃職涯的在學學生</li>
+                        <li>希望累積作品集的學生</li>
+                        <li>有興趣進入數位行銷、品牌或內容產業的學生</li>
+                    </ul>
+                    <p><strong>報名方式：</strong>選擇課程 → 填寫資料 → 確認時程與費用 → 完成繳費</p>
+                    <a class="button" href="mailto:contact@example.com">立即報名</a>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        本網站提供行銷課程資訊、報名介紹與職涯學習資源，僅供學習與課程規劃使用｜國立聯合大學數位行銷實務課程｜聯絡方式：請洽授課教師<br>
+        使用者：劉佳玲
+    </footer>
+</body>
+</html>
